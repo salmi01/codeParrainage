@@ -10,7 +10,7 @@ import { sections } from "@/lib/routes";
 import type { SearchEntry } from "@/lib/search";
 
 export const metadata = pageMeta("Rechercher sur CodeParrainage", "Retrouvez une application, une banque ou un guide dans le catalogue publié.", "/recherche", false);
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export default function Page() {
   const entries: SearchEntry[] = [
     ...getOffers().map(o => ({ title: o.brandName, description: o.description, href: "/" + o.slug, keywords: [o.title, o.editorial?.seoTitle].join(" "),

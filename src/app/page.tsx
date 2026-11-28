@@ -11,7 +11,7 @@ import { getArticles } from "@/lib/content";
 import heroImage from "../../public/images/carnet-parrainage.webp";
 
 export const metadata = pageMeta("Codes de parrainage et offres de bienvenue", "Le guide francophone du parrainage. Explorez les catégories et découvrez comment vérifier les avantages, les conditions et l’éligibilité par pays.", "/");
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 const pillars = [
   { icon: ShieldCheck, title: "Sources officielles", text: "À l’origine de chaque vérification" },
   { icon: ListChecks, title: "Conditions décryptées", text: "Les critères à connaître avant d’agir" },

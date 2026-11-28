@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 
 const title = "Explorer par pays de résidence";
 const description = "Sélectionnez votre résidence pour retrouver les offres dont les conditions documentent votre éligibilité.";
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export const generateMetadata = () => pageMeta(title, description, "/pays", getArticles("pays").length > 0 || getOffers().some(o => statusOf(o) === "active"));
 export default function Page() {
   const hubs = getArticles("pays");

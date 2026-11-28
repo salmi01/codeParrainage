@@ -3,9 +3,14 @@ import { validateOffers, type ReferralOffer } from "./schemas";
 
 const catalog = validateOffers(offers).filter(offer => offer.publication === "published");
 
-export function statusOf(offer: ReferralOffer, day?: string) {
+export function statusOf(offer: ReferralOffer, at?: string | Date) {
+  if (offer.expiresAtInstant) {
+    const now = at === undefined ? Date.now() : new Date(at).getTime();
+    return now >= Date.parse(offer.expiresAtInstant) ? "expired" : offer.status;
+  }
   if (!offer.expiresAt) return offer.status;
-  const today = day ?? new Intl.DateTimeFormat("sv-SE", { timeZone: offer.expiryTimeZone ?? "UTC" }).format(new Date());
+  const today = typeof at === "string" && at.length === 10 ? at :
+    new Intl.DateTimeFormat("sv-SE", { timeZone: offer.expiryTimeZone ?? "UTC" }).format(at ? new Date(at) : new Date());
   return offer.expiresAt < today ? "expired" : offer.status;
 }
 

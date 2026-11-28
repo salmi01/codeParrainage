@@ -30,6 +30,7 @@ export const offerSchema = z.object({
   currency: z.string().regex(/^[A-Z]{3}$/).optional(), minimumTransfer: text.optional(),
   conditions: z.array(text), sources: z.array(source),
   verifiedAt: date.optional(), expiresAt: date.optional(), expiryTimeZone: z.literal("Europe/Paris").optional(), updatedAt: date,
+  expiresAtInstant: z.iso.datetime({ offset: true }).optional(),
   // Références internes de confirmation, conservées uniquement côté serveur.
   ownerConfirmation: text.optional(), publicSharingEvidence: text.optional(),
   disclosure: text.optional(), faq: z.array(z.object({ question: text, answer: text })).optional(),

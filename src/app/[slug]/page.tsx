@@ -12,7 +12,7 @@ import { publisher } from "@/content/publisher";
 export const dynamicParams = false;
 export const revalidate = 3600;
 export const generateStaticParams = () => [...Object.keys(info), ...getOffers().map(o => o.slug)]
-  .filter(slug => slug !== "parrainage-bnp-paribas").map(slug => ({ slug }));
+  .filter(slug => slug !== "parrainage-bnp-paribas" && slug !== "parrainage-boursobank").map(slug => ({ slug }));
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;

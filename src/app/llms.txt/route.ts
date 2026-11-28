@@ -2,8 +2,7 @@ import { getOffers, statusOf } from "@/lib/offers";
 import { siteUrl } from "@/lib/seo";
 import { info } from "@/lib/info";
 
-export const dynamic = "force-static";
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 function link(title: string, path: string, description: string) {
   return `- [${title}](${siteUrl}${path}): ${description}`;

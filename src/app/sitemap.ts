@@ -4,7 +4,7 @@ import { articles } from "@/content/editorial";
 import { articleUrl } from "@/lib/content";
 import { getOffers, statusOf } from "@/lib/offers";
 import { info } from "@/lib/info";
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export default function sitemap(): MetadataRoute.Sitemap {
   const active = getOffers().filter(o => statusOf(o) === "active");
   const paths = ["/", "/guides", ...Object.entries(info).filter(([,p]) => p.index).map(([slug]) => "/" + slug)];
