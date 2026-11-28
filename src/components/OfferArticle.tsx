@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { ExternalLink, Send } from "lucide-react";
+import { ExternalLink, Landmark, Send } from "lucide-react";
 import type { ReferralOffer } from "@/lib/schemas";
 import { siteName, siteUrl } from "@/lib/seo";
 import { countryName } from "@/lib/countries";
@@ -14,11 +14,13 @@ import styles from "./OfferArticle.module.css";
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("fr", { dateStyle: "long", timeZone: "UTC" }).format(new Date(value));
 
-export function OfferArticle({ offer, edition, category, children }: {
+export function OfferArticle({ offer, edition, category, children, proof, invitationLabel, bodyOverride }: {
   offer: ReferralOffer; edition: NonNullable<ReferralOffer["editorial"]>; category: Crumb; children: React.ReactNode;
+  proof?: React.ReactNode; invitationLabel?: string; bodyOverride?: string;
 }) {
   const href = "/" + offer.slug;
-  const body = fs.readFileSync(path.join(process.cwd(), "src/content/offers", offer.id + ".md"), "utf8");
+  const body = bodyOverride ?? fs.readFileSync(path.join(process.cwd(), "src/content/offers", offer.id + ".md"), "utf8");
+  const CategoryIcon = offer.category === "banques" ? Landmark : Send;
   const minimum = offer.minimumTransfer && offer.currency && Number.isFinite(Number(offer.minimumTransfer))
     ? new Intl.NumberFormat("fr", { style: "currency", currency: offer.currency, maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(Number(offer.minimumTransfer))
     : offer.minimumTransfer;
@@ -29,7 +31,7 @@ export function OfferArticle({ offer, edition, category, children }: {
     ["Résidence du filleul", offer.eligibilityCountries.map(countryName).join(", ")],
     ["Pays concernés", offer.geographicScopeNote],
     ["Pays d’envoi documenté", offer.sendingCountries?.map(countryName).join(", ")],
-    ["Minimum de l’offre", minimum ? `${minimum} en un seul envoi. ${edition.minimumNote}` : edition.minimumNote],
+    ["Minimum de l’offre", minimum ? [minimum + " en un seul envoi.", edition.minimumNote].filter(Boolean).join(" ") : edition.minimumNote],
     ...(edition.extraFacts ?? []).map((fact): [string, React.ReactNode] =>
       [fact.label, fact.url ? <a href={fact.url} className={styles.official}>{fact.value}</a> : fact.value]),
     ["Validation", edition.validationNote ?? "La remise doit figurer dans le récapitulatif avant le paiement."],
@@ -39,15 +41,15 @@ export function OfferArticle({ offer, edition, category, children }: {
     <Breadcrumbs items={[category, { label: edition.shortTitle, href }]}/>
     <header className={styles.hero}>
       <div className={styles.heading}>
-        <Link href={category.href} className="eyebrow"><Send size={15} aria-hidden/> {category.label}</Link>
+        <Link href={category.href} className="eyebrow"><CategoryIcon size={15} aria-hidden/> {category.label}</Link>
         <h1>{offer.title}</h1>
         <p>{edition.answer}</p>
         {edition.showVerificationDate && offer.verifiedAt && <small>Conditions vérifiées le <time dateTime={offer.verifiedAt}>{formatDate(offer.verifiedAt)}</time></small>}
       </div>
-      <section className={styles.card} aria-label="Code et avantage du filleul">
+      <section className={styles.card} aria-label={offer.referralCode ? "Code et avantage du filleul" : "Invitation et avantage du filleul"}>
         <div className={styles.market}>{edition.market}</div>
         <h2>{edition.discount} <span>{edition.rewardLabel ?? "de réduction pour le filleul"}</span></h2>
-        <ReferralCodeBox code={offer.referralCode} url={offer.referralUrl} brand={offer.brandName} disclosure={offer.disclosure}/>
+        <ReferralCodeBox code={offer.referralCode} url={offer.referralUrl} brand={offer.brandName} disclosure={offer.disclosure} invitationLabel={invitationLabel}/>
         {minimum && <p className={styles.threshold}>Minimum de {minimum} en un seul transfert. <small>{edition.minimumNote}</small></p>}
         <a href={edition.officialSite} className={styles.official}>Site officiel de {offer.brandName} <ExternalLink size={15} aria-hidden/></a>
       </section>
@@ -62,6 +64,7 @@ export function OfferArticle({ offer, edition, category, children }: {
         <table className={styles.facts} aria-label={"Informations essentielles · " + edition.market}><tbody>{facts.filter(([, value]) => Boolean(value)).map(([label,value]) =>
           <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>
       </section>
+      {proof}
       <div id="utilisation" className="prose"><Markdown>{body}</Markdown></div>
       <section id="conditions" className="prose"><h2>Conditions et limites</h2>
         <ul>{offer.conditions.map(condition => <li key={condition}>{condition}</li>)}</ul>

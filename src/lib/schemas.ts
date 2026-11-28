@@ -29,13 +29,13 @@ export const offerSchema = z.object({
   geographicScopeNote: text.optional(),
   currency: z.string().regex(/^[A-Z]{3}$/).optional(), minimumTransfer: text.optional(),
   conditions: z.array(text), sources: z.array(source),
-  verifiedAt: date.optional(), expiresAt: date.optional(), updatedAt: date,
+  verifiedAt: date.optional(), expiresAt: date.optional(), expiryTimeZone: z.literal("Europe/Paris").optional(), updatedAt: date,
   // Références internes de confirmation, conservées uniquement côté serveur.
   ownerConfirmation: text.optional(), publicSharingEvidence: text.optional(),
   disclosure: text.optional(), faq: z.array(z.object({ question: text, answer: text })).optional(),
   editorial: z.object({
     seoTitle: text, shortTitle: text, market: text, discount: text, answer: text,
-    minimumNote: text, observation: text, officialSite: secureUrl,
+    minimumNote: text.optional(), observation: text, officialSite: secureUrl,
     rewardLabel: text.optional(), validationNote: text.optional(),
     showVerificationDate: z.boolean().optional(),
     extraFacts: z.array(z.object({ label: text, value: text, url: officialUrl.optional() })).optional(),

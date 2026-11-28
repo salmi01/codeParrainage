@@ -3,8 +3,10 @@ import { validateOffers, type ReferralOffer } from "./schemas";
 
 const catalog = validateOffers(offers).filter(offer => offer.publication === "published");
 
-export function statusOf(offer: ReferralOffer, day = new Date().toISOString().slice(0, 10)) {
-  return offer.expiresAt && offer.expiresAt < day ? "expired" : offer.status;
+export function statusOf(offer: ReferralOffer, day?: string) {
+  if (!offer.expiresAt) return offer.status;
+  const today = day ?? new Intl.DateTimeFormat("sv-SE", { timeZone: offer.expiryTimeZone ?? "UTC" }).format(new Date());
+  return offer.expiresAt < today ? "expired" : offer.status;
 }
 
 export const getOffers = () => catalog;

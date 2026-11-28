@@ -97,6 +97,10 @@ try {
     }
   }
   for (const path of internal) {
+    if (path.startsWith("/images/")) {
+      await get(path, /^image\//);
+      continue;
+    }
     if (!urls.includes(domain + path)) {
       const response = await page.goto(origin + path);
       assert.equal(response.status(), 200, path);

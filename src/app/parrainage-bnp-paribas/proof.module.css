@@ -1,0 +1,4 @@
+.proof { margin: 0; }
+.proof figcaption { color: var(--muted); margin-bottom: .85rem; }
+.proof a { display: block; width: min(100%, 360px); }
+.proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
