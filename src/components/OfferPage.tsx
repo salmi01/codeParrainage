@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageFrame } from "./PageFrame";
 import { ReferralCodeBox } from "./ReferralCodeBox";
 import { OfferList } from "./OfferCards";
+import { RelatedGuideLinks } from "./RelatedGuideLinks";
 import { countryName } from "@/lib/countries";
 import { statusOf, getOffersByCategory, offerCardData } from "@/lib/offers";
 import { statusLabels } from "@/lib/offer-status";
@@ -47,6 +48,7 @@ export function OfferPage({ offer }: { offer: ReferralOffer }) {
     {Boolean(offer.faq?.length) && <FAQSection items={offer.faq!}/>}
     {related.length > 0 && <section><h2>Offres similaires</h2><OfferList entries={related}/></section>}
     <p className="prose"><Link href="/guides/comment-utiliser-code-parrainage">Comment utiliser un code de parrainage ?</Link></p>
+    <RelatedGuideLinks offerId={offer.id}/>
     </div>
   </PageFrame>;
 }

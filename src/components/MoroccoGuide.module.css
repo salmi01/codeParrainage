@@ -1,0 +1,28 @@
+.guide { padding-bottom: 1rem; }
+.guide [data-scroll-hint] { display: none; }
+@media (max-width: 62rem) {
+  .guide [data-scroll-hint] { display: block; color: var(--muted); }
+}
+.guide section > p { max-width: 78ch; }
+.guide h3 { margin: 1.4rem 0 .35rem; font: 400 1.45rem/1.22 var(--serif); }
+.guide h2, .guide section { scroll-margin-top: 1rem; }
+.toc { max-width: 56rem; margin: 1.5rem 0; padding: 1rem 1.25rem; border-block: 1px solid var(--line); background: #f1f6ee; }
+.toc ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; margin-top: .55rem; }
+.toc a { display: inline-block; padding-block: .25rem; color: var(--green); text-decoration: underline; }
+.guide [data-guide-table] { width: 100%; overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.guide [data-guide-table] table { width: 100%; min-width: 56rem; border-collapse: collapse; font-size: .94rem; line-height: 1.55; }
+.guide [data-guide-table] caption { text-align: left; padding: .75rem 1rem; font-weight: 600; background: #edf4e9; }
+.guide [data-guide-table] th, .guide [data-guide-table] td { vertical-align: top; text-align: left; padding: .8rem; border-top: 1px solid var(--line); }
+.guide [data-guide-table] th { background: #f5f7f2; font-weight: 600; }
+.guide [data-guide-table] th[scope="row"] { min-width: 6rem; max-width: 9rem; }
+.guide [data-guide-table] td { max-width: 19rem; }
+.guide [data-guide-table] td p { margin: .4rem 0; line-height: inherit; }
+.guide [data-guide-table] td > a { display: block; margin-top: .4rem; }
+.guide [data-guide-table] :global(.code-line) { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .45rem; padding: .5rem; }
+.guide [data-guide-table] code { white-space: nowrap; }
+.guide [data-guide-table] button { white-space: nowrap; padding: .45rem .65rem; min-height: 2.75rem; }
+.guide [data-guide-table] [role="status"]:not(:empty) { display: block; color: var(--green); }
+@media (max-width: 760px) {
+  .toc ul { grid-template-columns: 1fr; }
+  .guide [data-guide-table] th[scope="row"] { position: sticky; left: 0; box-shadow: 1px 0 var(--line); }
+}

@@ -1,6 +1,7 @@
 import Markdown from "react-markdown";
 import { notFound } from "next/navigation";
-import { articles, type Article } from "@/content/editorial";
+import { articles, moroccoGuide, type Article } from "@/content/editorial";
+import { MoroccoGuide } from "./MoroccoGuide";
 import { PageFrame } from "./PageFrame";
 import { JsonLd } from "./JsonLd";
 import { OfferList } from "./OfferCards";
@@ -12,11 +13,12 @@ export const articleParams = (kind: Article["kind"]) => articles.filter(a => a.k
 export function articleMetadata(kind: Article["kind"], slug: string) {
   const a = getArticle(kind, slug);
   if (!a) notFound();
-  return pageMeta(a.title, a.description, articleUrl(a), true, true);
+  return pageMeta(a.seoTitle ?? a.title, a.description, articleUrl(a), true, true);
 }
 export function ArticlePage({ kind, slug }: { kind: Article["kind"]; slug: string }) {
   const a = getArticle(kind, slug);
   if (!a) notFound();
+  if (a === moroccoGuide) return <MoroccoGuide/>;
   const crumbs = kind === "guides" ? [{ label: "Guides", href: "/guides" }] : kind === "pays" ? [{ label: "Par pays", href: "/pays" }] : [];
   const related = kind === "pays" && a.country ? getOffersByCountry(a.country) :
     getOffers().filter(o => a.relatedOfferIds.includes(o.id) && statusOf(o) === "active");

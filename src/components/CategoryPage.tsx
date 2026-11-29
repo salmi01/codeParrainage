@@ -4,6 +4,8 @@ import { OfferList } from "./OfferCards";
 import { getOffersByCategory, offerCardData, statusOf } from "@/lib/offers";
 import { sections } from "@/lib/routes";
 import { pageMeta } from "@/lib/seo";
+import { moroccoGuide } from "@/content/editorial";
+import { articleUrl } from "@/lib/content";
 
 const copy = {
   "transfert-argent": { title: "Parrainage et transfert d’argent", heading: "Avant votre premier envoi",
@@ -20,6 +22,8 @@ export function CategoryPage({ slug }: { slug: Category }) {
   const c = copy[slug];
   return <PageFrame title={c.title} intro={s.description} crumbs={[{ label: s.title, href: "/" + slug }]}>
     <section><h2>Les offres de la catégorie</h2><OfferList entries={getOffersByCategory(slug).map(offerCardData)}/></section>
-    <div className="reading prose"><h2>{c.heading}</h2><p>{c.body}</p><Link href={c.guide}>{c.link}</Link></div>
+    <div className="reading prose"><h2>{c.heading}</h2><p>{c.body}</p><Link href={c.guide}>{c.link}</Link>
+      {slug === "transfert-argent" && <p>Vous envoyez des dirhams à un proche ? <Link href={articleUrl(moroccoGuide)}>Comparer les applications pour envoyer de l’argent au Maroc</Link>.</p>}
+    </div>
   </PageFrame>;
 }

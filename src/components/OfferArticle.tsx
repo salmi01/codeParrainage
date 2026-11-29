@@ -10,6 +10,7 @@ import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import { ReferralCodeBox } from "./ReferralCodeBox";
 import { OfferResidenceNote } from "./OfferResidenceNote";
 import { JsonLd } from "./JsonLd";
+import { RelatedGuideLinks } from "./RelatedGuideLinks";
 import styles from "./OfferArticle.module.css";
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("fr", { dateStyle: "long", timeZone: "UTC" }).format(new Date(value));
@@ -79,7 +80,8 @@ export function OfferArticle({ offer, edition, category, children, proof, invita
         <div className={styles.links}><Link href="/methode">Notre méthode de vérification</Link><Link href="/transparence-commerciale">Transparence commerciale</Link></div>
       </section>
       <nav className={styles.links} aria-label="À lire aussi"><Link href={category.href}>Tous les parrainages · {category.label}</Link>
-        <Link href="/guides/comment-utiliser-code-parrainage">Guide d’utilisation des codes</Link></nav>
+        <Link href="/guides/comment-utiliser-code-parrainage">Guide d’utilisation des codes</Link>
+        <RelatedGuideLinks offerId={offer.id}/></nav>
     </div>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", mainEntityOfPage: siteUrl + href,
       headline: offer.title, description: offer.description, dateModified: offer.updatedAt, inLanguage: "fr",

@@ -1,6 +1,7 @@
 import { getOffers, statusOf } from "@/lib/offers";
 import { siteUrl } from "@/lib/seo";
 import { info } from "@/lib/info";
+import { articleUrl, getArticles } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,8 @@ export function GET() {
       ...offers.map(offer => link(offer.brandName, "/" + offer.slug, offer.bonusSummary)));
   }
   lines.push("", "## Guides et méthode", "",
-    link("Guides du parrainage", "/guides", "Utilisation des invitations et distinction entre résidence, pays d’envoi et destination."));
+    link("Guides du parrainage", "/guides", "Utilisation des invitations et distinction entre résidence, pays d’envoi et destination."),
+    ...getArticles("guides").map(guide => link(guide.title, articleUrl(guide), guide.description)));
   if (info.methode.index) {
     lines.push(link(info.methode.title, "/methode", "Sources, rôle de l’éditeur et vérification des conditions auprès des fournisseurs."));
   }
