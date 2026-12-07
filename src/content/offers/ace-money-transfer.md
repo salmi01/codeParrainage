@@ -1,17 +1,11 @@
-## Comment utiliser le code à l’inscription
+## Suivre les deux opérations dans ACE Wallet
 
-1. **Ouvrez l’invitation** avec le bouton « Profiter de l’offre » avant de créer votre compte.
-2. **Vérifiez le code 4262293 à l’inscription.** Si le lien ne s’ouvre pas, copiez le code, ouvrez l’application ACE et saisissez-le pendant la création du compte. Vérifiez qu’il est bien appliqué avant de terminer l’inscription.
-3. **Choisissez votre trajet.** Le pays depuis lequel vous envoyez, la devise que vous payez et le pays où votre proche reçoit l’argent sont trois informations distinctes. Vérifiez que l’offre apparaît pour cette combinaison.
-4. **Effectuez le premier transfert.** Pour l’offre en euros, payez un transfert admissible d’au moins **100 €**. Fournissez les justificatifs qu’ACE vous demande pour valider l’identité et l’opération.
-5. **Consultez ACE Wallet** une fois le transfert et les contrôles approuvés. C’est dans ce portefeuille que figurent les **10 €** destinés à vos prochains envois.
+**Premier envoi.** Pour un nouveau client qui paie en euros, le barème publié fixe un seuil de 100 € et un crédit potentiel de 10 €. Si la page du lien ne s’ouvre pas, saisissez le code dans l’application ACE dès la création du compte. Vérifiez le champ de parrainage et le montant que l’application retient pour le seuil. Gardez le devis indiquant le montant que votre proche doit recevoir. Le crédit est attribué au portefeuille de l’expéditeur une fois le paiement validé et les contrôles terminés. [Barème EUR publié par ACE](https://acemoneytransfer.com/blog/how-to-earn-big-with-the-ace-invite-a-friend-program-instant-rewards-wallet-credits-monthly-prizes).
 
-## Combien de crédit peut-on utiliser sur un envoi ?
+**Envoi suivant.** La clause du portefeuille limite l’utilisation à **50 % de la valeur du crédit par transaction**. Exemple calculé pour un crédit de 10 € intact, jusqu’à 5 € peuvent être appliqués à un transfert ultérieur admissible. Regardez le montant de crédit effectivement proposé et le reste à payer. Le solde est personnel et ne peut être retiré en espèces. Si vous comparez avec Taptap Send, son [solde de récompenses](/code-parrainage-taptap-send) s’applique en totalité sur un envoi compatible. [Clause d’utilisation des crédits ACE Wallet](https://acemoneytransfer.com/terms-and-conditions-wallet).
 
-ACE Wallet conserve votre récompense dans votre compte ACE. Lors d’un prochain transfert, consultez la part de crédit que vous pouvez appliquer avant de valider le paiement. Les crédits sont personnels, non remboursables et non convertibles en espèces.
+## Vous envoyez depuis un pays francophone
 
-Le plafond contractuel porte sur **50 % de la valeur du crédit par transaction**. Pour un crédit de 10 €, cela représente **jusqu’à 5 €** sur une opération admissible. [Lire la règle d’utilisation du portefeuille chez ACE](https://acemoneytransfer.com/terms-and-conditions-wallet)
+La langue du compte ne détermine pas le barème. Par exemple, le tableau officiel indique **200 CAD** pour un paiement en dollars canadiens. Un bénéficiaire situé dans le même pays de destination peut donc correspondre à deux seuils différents selon le départ. [Seuils de paiement par devise chez ACE](https://acemoneytransfer.com/terms-and-conditions-wallet).
 
-## Comparer les conditions avant votre premier envoi
-
-Pour le même pays de destination, comparez le montant payé et la somme annoncée à votre destinataire. Le crédit ACE servira lors d’une opération ultérieure. Retrouvez les conditions du [parrainage Ria](/code-parrainage-ria), du [parrainage Sendwave](/code-parrainage-sendwave) et du [parrainage Taptap Send](/code-parrainage-taptap-send) dans la rubrique [Transfert d’argent](/transfert-argent).
+L’édition anglaise du règlement exclut le Nigeria, le Brésil et la Corée du Sud du programme bilatéral. L’édition française consultée ne nomme que le Nigeria. Pour ces trois destinations, écartez les 10 € de votre budget. Pour le Maroc, qui dispose de services de dépôt et de retrait, vérifiez séparément le devis et la proposition de crédit pour votre compte. [Règlement en anglais](https://acemoneytransfer.com/terms-and-conditions-wallet) · [Version du site français](https://acemoneytransfer.com/fr/terms-and-conditions-wallet) · [Recevoir des dirhams au Maroc](/guides/envoyer-argent-maroc).

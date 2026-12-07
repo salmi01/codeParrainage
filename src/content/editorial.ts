@@ -14,11 +14,11 @@ export interface Article {
 
 export const moroccoGuide = {
   kind: "guides", slug: "envoyer-argent-maroc",
-  title: "Comment envoyer de l’argent au Maroc ? Comparatif des applications",
-  seoTitle: "Envoyer de l’argent au Maroc : comparatif et codes promo",
+  title: "Envoyer de l’argent au Maroc depuis la France",
+  seoTitle: "Envoyer de l’argent au Maroc : frais, taux et modes de réception",
   description: "Comparez Ria, Sendwave, Taptap Send et ACE pour envoyer de l’argent au Maroc. Frais, taux euro-dirham, retrait, virement et codes de parrainage.",
   intro: "Demandez à votre proche comment il souhaite recevoir ses dirhams, puis vérifiez que ce mode est disponible depuis votre pays. Pour un même total débité, comparez les montants reçus en MAD chez Ria, Sendwave, Taptap Send et ACE Money Transfer. Pour un premier envoi, regardez ensuite si une invitation réduit le paiement ou donne un crédit pour plus tard.",
-  publishedAt: "2026-11-29", updatedAt: "2026-11-29", sourcesCheckedAt: "2026-11-29",
+  publishedAt: "2026-11-29", updatedAt: "2026-12-07", sourcesCheckedAt: "2026-12-07",
   relatedOfferIds: ["ria", "sendwave", "taptap-send", "ace-money-transfer"],
 } satisfies Article;
 

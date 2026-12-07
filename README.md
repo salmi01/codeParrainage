@@ -57,7 +57,7 @@ Commencer par Ria après validation du socle, sauf nouvelle priorité du propri�
 - [ ] Liens contextuels, titre, canonical et indexation contrôlés.
 - [ ] Copie, navigation clavier, affichage mobile et CTA testés.
 
-Pour corriger une offre, modifier le module concerné, dater le changement réel, relancer les contrôles et reconstruire. Si la preuve devient insuffisante, passer en `unconfirmed`. À expiration, passer en `expired`. Pour retirer entièrement la page, repasser en brouillon et reconstruire. Le calcul de statut traite une date de fin dépassée comme expirée. Les pages dépendantes des offres sont régénérables au bout d’une heure. Planifier une reconstruction au changement d’état pour que toutes les pages prennent en compte la décision éditoriale.
+Pour actualiser une offre, modifier manuellement son module, dater le changement réel, puis tester et reconstruire. Les dates de campagne sont informatives. Le site lit le statut éditorial enregistré. Le passage de l’échéance laisse le contenu, les liens et les métadonnées identiques. Toute fiche publiée conserve sa canonique, sa directive index et sa présence dans le sitemap, y compris si l’éditeur la classe manuellement comme expirée.
 
 ## Indexation et exploitation
 

@@ -3,16 +3,12 @@ import { validateOffers, type ReferralOffer } from "./schemas";
 
 const catalog = validateOffers(offers).filter(offer => offer.publication === "published");
 
-export function statusOf(offer: ReferralOffer, at?: string | Date) {
-  if (offer.expiresAtInstant) {
-    const now = at === undefined ? Date.now() : new Date(at).getTime();
-    return now >= Date.parse(offer.expiresAtInstant) ? "expired" : offer.status;
-  }
-  if (!offer.expiresAt) return offer.status;
-  const today = typeof at === "string" && at.length === 10 ? at :
-    new Intl.DateTimeFormat("sv-SE", { timeZone: offer.expiryTimeZone ?? "UTC" }).format(at ? new Date(at) : new Date());
-  return offer.expiresAt < today ? "expired" : offer.status;
+// Le statut est une décision éditoriale. L’échéance décrit les conditions de la campagne.
+export function statusOf(offer: ReferralOffer) {
+  return offer.status;
 }
+
+export const hasIndexablePage = (offer: ReferralOffer) => offer.publication === "published";
 
 export const getOffers = () => catalog;
 export const getOfferBySlug = (slug: string) => catalog.find(offer => offer.slug === slug);

@@ -51,6 +51,13 @@ const indexResponse = await get("/llms.txt", /text\/plain;\s*charset=utf-8/i, "O
 const index = new TextDecoder("utf-8", { fatal: true }).decode(await indexResponse.arrayBuffer());
 assert.match(index, /^# CodeParrainage\.co\n\n> .+\n\n## /);
 const links = [...index.matchAll(/^- \[[^\]]+\]\(([^)]+)\): \S.+$/gm)].map(match => match[1]);
+for (const path of ["/guides/envoyer-argent-maroc", "/parrainage-boursobank", "/parrainage-bnp-paribas",
+  "/code-parrainage-taptap-send", "/code-parrainage-ace-money-transfer", "/transfert-argent", "/methode"]) {
+  assert.ok(urls.includes(domain + path), "Page éditoriale absente du sitemap : " + path);
+  assert.ok(links.includes(domain + path), "Page éditoriale absente de llms.txt : " + path);
+}
+assert.doesNotMatch(index + sitemap, /(?:[?&]|&amp;)(?:token|referral_code)=|bour\.so\/p\//i);
+for (const resource of ["/sitemap.xml", "/llms.txt"]) assert.ok(!urls.includes(domain + resource));
 assert.equal(links.length, index.split("\n").filter(line => line.startsWith("- ")).length);
 assert.ok(links.includes(domain + "/"));
 assert.equal(new Set(links).size, links.length);

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { connection } from "next/server";
 import { moroccoGuide as guide } from "@/content/editorial";
 import { moroccoSources } from "@/content/guides/morocco-sources";
 import { articleUrl, readArticle } from "@/lib/content";
@@ -15,9 +14,7 @@ function anchor(title: string) {
   return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 }
 
-export async function MoroccoGuide() {
-  // Les invitations datées sont masquées dès leur expiration, même entre deux builds.
-  await connection();
+export function MoroccoGuide() {
   const offers = getOffers().filter(offer => guide.relatedOfferIds.includes(offer.id));
   const body = readArticle(guide);
   const headings = [...body.matchAll(/^## (.+)$/gm)].map(([, title]) => ({ id: anchor(title), title }));
@@ -25,12 +22,12 @@ export async function MoroccoGuide() {
     ...Object.entries(moroccoSources),
     ...offers.flatMap(offer => [[`fiche-${offer.id}`, "/" + offer.slug], [`regles-${offer.id}`, offer.officialUrl]]),
   ].map(([key, url]) => `[${key}]: ${url}`).join("\n");
-  const toc = [{ id: "comparatif", title: "Comparatif des applications" }, { id: "codes", title: "Codes et bonus du premier transfert" }, ...headings];
+  const toc = [{ id: "comparatif", title: "Comparatif des applications" }, ...headings, { id: "codes", title: "Invitations et conditions" }];
   const path = articleUrl(guide);
   return <PageFrame title={guide.title} intro={guide.intro} crumbs={[{ label: "Guides", href: "/guides" }, { label: "Envoyer de l’argent au Maroc", href: path }]}>
     <article className={styles.guide}>
-      <p className="byline">Rédaction {siteName} · Publication le <GuideDate date={guide.publishedAt}/> · Mise à jour le <GuideDate date={guide.updatedAt}/><br/>
-        Vérification des sources publiques le <GuideDate date={guide.sourcesCheckedAt}/></p>
+      <p className="byline">Rédaction {siteName} · Publication le <GuideDate date={guide.publishedAt}/> · Dernière mise à jour du contenu le <GuideDate date={guide.updatedAt}/><br/>
+        Dernière vérification des sources du trajet le <GuideDate date={guide.sourcesCheckedAt}/></p>
       <nav aria-label="Sommaire du guide" className={styles.toc}><strong>Dans ce guide</strong>
         <ul>{toc.map(item => <li key={item.id}><a href={"#" + item.id}>{item.title}</a></li>)}</ul>
       </nav>
@@ -39,14 +36,15 @@ export async function MoroccoGuide() {
         <p className="fine-print">{siteName} peut recevoir une récompense si vous utilisez une invitation et remplissez ses conditions. <Link href="/transparence-commerciale">Transparence commerciale</Link></p>
         <ServiceTable offers={offers}/>
       </section>
-      <section className="prose" id="codes"><h2>Codes promo et bonus pour un premier transfert au Maroc</h2>
+      <div className="reading prose">
+        <Markdown components={{ h2: ({ children }) => <h2 id={anchor(String(children))}>{children}</h2> }}>{body + "\n\n" + refs}</Markdown>
+      </div>
+      <section className="prose" id="codes"><h2>Une invitation s’applique-t-elle à votre envoi ?</h2>
         <p>Un code personnel rattache votre inscription à un parrain. Un code promo public dépend d’une campagne, tandis qu’un lien affilié peut rémunérer le site qui vous oriente. Vérifiez le trajet et l’avantage affichés dans votre application avant de compter un bonus dans votre budget.</p>
         <MoroccoBonusTable offers={offers}/>
         <p>Ces dates correspondent aux preuves citées sur les fiches. Si la fiche ne donne aucune échéance, contrôlez l’offre au moment de l’envoi. Si vous êtes déjà client, comparez les devis au tarif habituel.</p>
       </section>
-      <div className="reading prose">
-        <Markdown components={{ h2: ({ children }) => <h2 id={anchor(String(children))}>{children}</h2> }}>{body + "\n\n" + refs}</Markdown>
-      </div>
+
     </article>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: guide.title,
       description: guide.description, url: siteUrl + path, mainEntityOfPage: siteUrl + path, inLanguage: "fr",

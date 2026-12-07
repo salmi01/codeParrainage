@@ -3,6 +3,7 @@ import { moroccoRoutes, moroccoSources } from "@/content/guides/morocco-sources"
 import { statusOf } from "@/lib/offers";
 import { statusLabels } from "@/lib/offer-status";
 import type { ReferralOffer } from "@/lib/schemas";
+
 import { CopyReferralCode } from "./ReferralCodeBox";
 
 const formatDate = new Intl.DateTimeFormat("fr", { dateStyle: "long", timeZone: "UTC" });
@@ -44,7 +45,7 @@ export function ServiceTable({ offers }: { offers: ReferralOffer[] }) {
 }
 
 export function MoroccoBonusTable({ offers }: { offers: ReferralOffer[] }) {
-  return <SectionTable caption="Invitations personnelles · conditions documentées pour un nouveau client"
+  return <SectionTable caption="Invitations personnelles · vérifier le trajet et le lien avec le parrain"
     headings={["Application", "Avantage du filleul et seuil", "Code personnel", "Conditions d’utilisation", "Date de la fiche ou de la preuve"]}>
     {offers.map(offer => {
       const status = statusOf(offer);
@@ -59,11 +60,11 @@ export function MoroccoBonusTable({ offers }: { offers: ReferralOffer[] }) {
             {offer.expiresAt && <p>Fin de l’offre le <GuideDate date={offer.expiresAt}/>.</p>}
           </td>
           <td>
-            {offer.referralCode ? <CopyReferralCode code={offer.referralCode} brand={offer.brandName}/> : "Invitation par lien sur la fiche."}
+            {route.codeForMorocco && offer.referralCode ? <CopyReferralCode code={offer.referralCode} brand={offer.brandName}/> : "Éligibilité de l’invitation à vérifier sur ce trajet."}
             <OfferLink offer={offer}/>
           </td>
           <td><strong>{offer.editorial?.market}</strong><p>{route.invitation}</p><a href={route.invitationSource ? moroccoSources[route.invitationSource] : offer.officialUrl}>Règles de {offer.brandName}</a></td>
-        </> : <td colSpan={3}>{statusLabels[status]}. <OfferLink offer={offer}/></td>}
+        </> : <td colSpan={3}>{statusLabels[status]}. {route.invitation} <OfferLink offer={offer}/></td>}
         <td>{route.evidenceLabel}<br/>
           {offer.verifiedAt ? <GuideDate date={offer.verifiedAt}/> : "Date inconnue"}
         </td>

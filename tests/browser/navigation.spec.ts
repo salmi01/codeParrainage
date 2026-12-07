@@ -13,7 +13,7 @@ test("Guide Maroc · sources et tableaux en HTML, sommaire mobile et copie au cl
       await expect(table.locator("caption")).toBeVisible();
       await expect(table.locator('th[scope="row"]')).toHaveCount(4);
     }
-    await expect(noJs.getByRole("heading", { name: "Questions fréquentes", exact: true })).toBeVisible();
+    await expect(noJs.getByRole("heading", { name: "Questions sur le trajet France–Maroc", exact: true })).toBeVisible();
     const text = await noJs.locator("main article").innerText();
     expect(text).not.toMatch(/\[(?:fiche|regles|ria|sendwave|ace|taptap)-/);
     const breadcrumb = JSON.parse(await noJs.locator('script[type="application/ld+json"]').first().innerText());
@@ -32,7 +32,7 @@ test("Guide Maroc · sources et tableaux en HTML, sommaire mobile et copie au cl
   for (const link of await contents.getByRole("link").all()) {
     await expect(page.locator((await link.getAttribute("href"))!)).toHaveCount(1);
   }
-  await contents.getByRole("link", { name: /Codes et bonus/ }).click();
+  await contents.getByRole("link", { name: /Invitations et conditions/ }).click();
   await expect(page).toHaveURL(/#codes$/);
   for (const button of await page.locator("#codes button").all()) {
     const cell = button.locator("xpath=ancestor::td[1]");

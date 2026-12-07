@@ -5,7 +5,7 @@ import { SearchBox } from "@/components/SearchBox";
 import { pageMeta } from "@/lib/seo";
 import { articles } from "@/content/editorial";
 import { articleUrl } from "@/lib/content";
-import { getOffers, statusOf } from "@/lib/offers";
+import { getOffers, offerCardData, statusOf } from "@/lib/offers";
 import { sections } from "@/lib/routes";
 import type { SearchEntry } from "@/lib/search";
 
@@ -13,7 +13,7 @@ export const metadata = pageMeta("Rechercher sur CodeParrainage", "Retrouvez une
 export const dynamic = "force-dynamic";
 export default function Page() {
   const entries: SearchEntry[] = [
-    ...getOffers().map(o => ({ title: o.brandName, description: o.description, href: "/" + o.slug, keywords: [o.title, o.editorial?.seoTitle].join(" "),
+    ...getOffers().map(o => ({ title: o.brandName, description: offerCardData(o).description, href: "/" + o.slug, keywords: [o.title, o.editorial?.seoTitle].join(" "),
       kind: "Offre" as const, eligibleResidences: statusOf(o) === "active" ? o.eligibilityCountries : [] })),
     ...sections.map(s => ({ title: s.title, description: s.description, href: "/" + s.slug, kind: "Catégorie" as const })),
     ...articles.map(a => ({ title: a.title, description: a.description, href: articleUrl(a),

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import { ExternalLink, Landmark, Send } from "lucide-react";
 import type { ReferralOffer } from "@/lib/schemas";
+import { statusOf } from "@/lib/offers";
 import { siteName, siteUrl } from "@/lib/seo";
 import { countryName } from "@/lib/countries";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
@@ -15,12 +16,14 @@ import styles from "./OfferArticle.module.css";
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("fr", { dateStyle: "long", timeZone: "UTC" }).format(new Date(value));
 
-export function OfferArticle({ offer, edition, category, children, proof, invitationLabel, bodyOverride }: {
+export function OfferArticle({ offer, edition, category, children, proof, invitationLabel }: {
   offer: ReferralOffer; edition: NonNullable<ReferralOffer["editorial"]>; category: Crumb; children: React.ReactNode;
-  proof?: React.ReactNode; invitationLabel?: string; bodyOverride?: string;
+  proof?: React.ReactNode; invitationLabel?: string;
 }) {
+  const invitationAvailable = statusOf(offer) === "active";
+  const lastSourceCheck = offer.sources.map(source => source.checkedAt).sort().at(-1);
   const href = "/" + offer.slug;
-  const body = bodyOverride ?? fs.readFileSync(path.join(process.cwd(), "src/content/offers", offer.id + ".md"), "utf8");
+  const body = fs.readFileSync(path.join(process.cwd(), "src/content/offers", offer.id + ".md"), "utf8");
   const CategoryIcon = offer.category === "banques" ? Landmark : Send;
   const minimum = offer.minimumTransfer && offer.currency && Number.isFinite(Number(offer.minimumTransfer))
     ? new Intl.NumberFormat("fr", { style: "currency", currency: offer.currency, maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(Number(offer.minimumTransfer))
@@ -50,7 +53,7 @@ export function OfferArticle({ offer, edition, category, children, proof, invita
       <section className={styles.card} aria-label={offer.referralCode ? "Code et avantage du filleul" : "Invitation et avantage du filleul"}>
         <div className={styles.market}>{edition.market}</div>
         <h2>{edition.discount} <span>{edition.rewardLabel ?? "de réduction pour le filleul"}</span></h2>
-        <ReferralCodeBox code={offer.referralCode} url={offer.referralUrl} brand={offer.brandName} disclosure={offer.disclosure} invitationLabel={invitationLabel}/>
+        <ReferralCodeBox code={invitationAvailable ? offer.referralCode : undefined} url={invitationAvailable ? offer.referralUrl : undefined} brand={offer.brandName} disclosure={offer.disclosure} invitationLabel={invitationLabel}/>
         {minimum && <p className={styles.threshold}>Minimum de {minimum} en un seul transfert. <small>{edition.minimumNote}</small></p>}
         <a href={edition.officialSite} className={styles.official}>Site officiel de {offer.brandName} <ExternalLink size={15} aria-hidden/></a>
       </section>
@@ -73,7 +76,8 @@ export function OfferArticle({ offer, edition, category, children, proof, invita
       </section>
       {children && <div id="questions">{children}</div>}
       <section id="sources" className="prose"><h2>Sources et vérification</h2>
-        <p className="byline">Rédaction {siteName} · Mis à jour le <time dateTime={offer.updatedAt}>{formatDate(offer.updatedAt)}</time></p>
+        <p className="byline">Rédaction {siteName} · Dernière mise à jour du contenu le <time dateTime={offer.updatedAt}>{formatDate(offer.updatedAt)}</time></p>
+        {lastSourceCheck && <p>Dernière vérification des sources le <time dateTime={lastSourceCheck}>{formatDate(lastSourceCheck)}</time>.</p>}
         <p>{edition.observation}</p>
         <ul>{offer.sources.map(s => <li key={s.url}><a href={s.url}>{s.label}</a> <small>· consulté le {formatDate(s.checkedAt)}</small></li>)}</ul>
         <p>{siteName}.co est un site éditorial indépendant de {offer.brandName}.</p>

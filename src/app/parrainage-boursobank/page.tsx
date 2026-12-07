@@ -7,13 +7,12 @@ import { statusOf } from "@/lib/offers";
 import { pageMeta, siteUrl } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const dynamic = "force-dynamic";
 const category = { label: "Banques", href: "/banques" };
 const path = "/" + boursobank.slug;
 
 export function generateMetadata() {
   const offer = boursoPresentation(statusOf(boursobank));
-  return pageMeta(offer.editorial.seoTitle, offer.description, path, offer.status === "active", true);
+  return pageMeta(offer.editorial.seoTitle, offer.description, path, true, true);
 }
 
 function CampaignDetails() {
@@ -39,10 +38,10 @@ function CampaignDetails() {
           <th scope="row">Du jour {period.firstDay} au jour {period.lastDay}</th><td>{period.reward} €</td>
         </tr>)}</tbody>
       </table>
-      <p>Ces paliers figurent dans les <a href={boursobank.officialUrl}>conditions de parrainage BoursoBank</a> consultées le {observation}.</p>
+      <p>Ces paliers figurent dans les <a href={boursobank.officialUrl}>conditions de parrainage BoursoBank</a> pour la campagne du 4 au 8 décembre 2026.</p>
     </section>
     <section id="captures" className={styles.section}>
-      <h2>L’offre dans l’application BoursoBank</h2>
+      <h2>Archive des écrans de novembre</h2>
       <p>Offre observée le {observation}. La seconde capture reproduit un extrait des conditions. Ouvrez une image pour la lire en grand.</p>
       <div className={styles.gallery}>{proofs.map(proof => {
         const src = "/images/boursobank/" + proof.name + ".webp";
@@ -56,10 +55,8 @@ function CampaignDetails() {
 
 export default function Page() {
   const view = boursoPresentation(statusOf(boursobank));
-  const archived = view.status !== "active";
   return <div className={styles.page}><OfferArticle offer={view} edition={view.editorial} category={category}
-    proof={<CampaignDetails/>} invitationLabel="Profiter du parrainage BoursoBank"
-    bodyOverride={archived ? "## Vous avez ouvert un compte pendant cette campagne ?\n\nLes tableaux et les captures décrivent les conditions de l’invitation de novembre 2026. Pour un dossier déjà ouvert, conservez le règlement reçu lors de la demande. Pour une nouvelle ouverture, consultez la campagne actuellement présentée par la banque." : undefined}>
+    proof={<CampaignDetails/>} invitationLabel="Profiter du parrainage BoursoBank">
     <FAQSection items={view.faq}/>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": siteUrl + path,
       url: siteUrl + path, name: view.title, description: view.description, inLanguage: "fr",

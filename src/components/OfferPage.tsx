@@ -37,7 +37,7 @@ export function OfferPage({ offer }: { offer: ReferralOffer }) {
       {status === "active" && <p>{offer.bonusSummary}</p>}
       <p>Résidences documentées · {offer.eligibilityCountries.map(countryName).join(", ") || "À confirmer"}</p>
       {offer.verifiedAt && <p>Dernière vérification · <time dateTime={offer.verifiedAt}>{dateLabel(offer.verifiedAt)}</time></p>}
-      {(offer.referralCode || offer.referralUrl) && <ReferralCodeBox code={offer.referralCode} url={offer.referralUrl} brand={offer.brandName} disclosure={offer.disclosure}/>}
+      {status === "active" && (offer.referralCode || offer.referralUrl) && <ReferralCodeBox code={offer.referralCode} url={offer.referralUrl} brand={offer.brandName} disclosure={offer.disclosure}/>}
     </section>
     <OfferConditions offer={offer}/>
     <section className="prose"><h2>Sources et vérification</h2>

@@ -6,7 +6,7 @@ import { OfferArticle } from "@/components/OfferArticle";
 import { sections } from "@/lib/routes";
 import { pageMeta } from "@/lib/seo";
 import { info, isInfo } from "@/lib/info";
-import { getOffers, getOfferBySlug, statusOf } from "@/lib/offers";
+import { getOffers, getOfferBySlug, hasIndexablePage } from "@/lib/offers";
 import { publisher } from "@/content/publisher";
 
 export const dynamicParams = false;
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
   if (isInfo(slug)) { const p = info[slug]; return pageMeta(p.title, p.description, "/" + slug, p.index); }
   const o = getOfferBySlug(slug);
   if (!o) notFound();
-  return pageMeta(o.editorial?.seoTitle ?? o.title, o.description, "/" + slug, statusOf(o) === "active", Boolean(o.editorial));
+  return pageMeta(o.editorial?.seoTitle ?? o.title, o.description, "/" + slug, hasIndexablePage(o), Boolean(o.editorial));
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;
@@ -28,7 +28,10 @@ export default async function Page({ params }: Props) {
     return <PageFrame title={p.title} intro={p.description} crumbs={[{ label: p.title, href: "/" + slug }]}>
       <div className="reading prose">{p.sections.map(s => <section key={s.heading}><h2>{s.heading}</h2><p>{s.body}</p></section>)}
         {(slug === "contact" || slug === "mentions-legales") && publisher.email && <p><a href={"mailto:" + publisher.email}>{publisher.email}</a></p>}
-        {slug === "methode" ? <Link href="/transparence-commerciale">Lire notre politique de transparence commerciale</Link> :
+        {slug === "methode" ? <>
+          <p>Deux exemples de vérification figurent sur les fiches <Link href="/parrainage-bnp-paribas">BNP Paribas</Link> et <Link href="/code-parrainage-ace-money-transfer">ACE Wallet</Link>.</p>
+          <p><Link href="/transparence-commerciale">Transparence commerciale</Link> · <Link href="/contact">Coordonnées de la rédaction</Link></p>
+          <p className="byline">Dernière mise à jour du contenu le <time dateTime="2026-12-07">7 décembre 2026</time>.</p></> :
           <Link href="/methode">Découvrir notre méthode de vérification</Link>}
       </div>
     </PageFrame>;
@@ -36,7 +39,7 @@ export default async function Page({ params }: Props) {
   const offer = getOfferBySlug(slug);
   if (!offer) notFound();
   const category = sections.find(s => s.slug === offer.category);
-  if (offer.editorial && category && statusOf(offer) === "active") {
+  if (offer.editorial && category) {
     return <OfferArticle offer={offer} edition={offer.editorial} category={{ label: category.title, href: "/" + category.slug }}>
       {offer.faq?.length ? <FAQSection items={offer.faq}/> : null}
     </OfferArticle>;

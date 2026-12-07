@@ -1,20 +1,11 @@
-## Comment utiliser le lien de parrainage BNP Paribas ?
+## Carte et mobilité suivent deux calendriers
 
-1. **Ouvrez l’invitation personnelle** avec le bouton en haut de cette fiche. Vérifiez que vous êtes sur le site BNP Paribas et que le parcours présente bien une offre pour le filleul.
-2. **Lisez les conditions avant de commencer.** Relevez la date limite, la formule de compte, la carte et les actions qui déclenchent chaque versement. Conservez le règlement affiché.
-3. **Déposez votre demande de premier compte** en suivant le parcours proposé par la banque. Choisissez la formule prévue par l’offre si elle vous convient et transmettez les justificatifs demandés.
-4. **Attendez la décision de BNP Paribas.** Après acceptation du compte, suivez les étapes et délais indiqués dans votre règlement. La banque décide du versement une fois les critères remplis.
+**Carte.** À la réception de la Visa, notez la date et conservez le courrier ou l’avis de mise à disposition. Il faut dix paiements ou retraits dans les trois mois qui suivent pour la prime de 80 €. Pour un compte joint, les opérations des cartes du compte s’additionnent. Le règlement prévoit le versement après ouverture définitive et réalisation des conditions. [Règlement BNP Paribas, avantages du filleul](https://mabanque.bnpparibas/fr/ma-banque-et-moi/parrainage/reglement-parrainage).
 
-## Que couvre la prime annoncée ?
+**Mobilité.** Demandez Facilimouv’ au plus tard le 4 janvier 2027 et finalisez la souscription dans les quinze jours qui suivent l’ouverture définitive. La prime supplémentaire de 80 € est versée trois mois après la souscription du service. Si vous gardez vos opérations courantes dans votre ancienne banque et renoncez à la mobilité, seule la première prime entre dans votre calcul. L’année de gratuité des services concernés s’ajoute séparément. Consultez la tarification qui s’appliquera ensuite. [Conditions de mobilité et de gratuité](https://mabanque.bnpparibas/fr/ma-banque-et-moi/parrainage/reglement-parrainage).
 
-Le plafond concerne la personne qui ouvre le compte. La récompense du parrain est distincte et lui revient après validation du parrainage. La capture reproduite sur cette page permet de vérifier le montant destiné à chacun. Elle ne donne pas le détail des paliers nécessaires pour atteindre le plafond.
+## Quelle invitation conserver ?
 
-## Faut-il un code bonus BNP Paribas ?
+Le parrain demande d’abord votre accord. Depuis l’application Mes Comptes, il peut ensuite vous envoyer son lien ou vous présenter son QR. Commencez votre demande dans ce parcours et gardez le règlement affiché avec la date de la demande. Recopier les caractères d’une adresse dans un autre formulaire ne rattache pas un dossier au parrain.
 
-Pour cette offre, partez du **lien d’invitation**. Il contient déjà les références permettant à la banque de reconnaître le parrain. Si le parcours ouvert ne mentionne aucune invitation, vérifiez auprès de BNP Paribas avant de poursuivre depuis un formulaire ordinaire.
-
-Le 28 novembre 2026, le lien dirigeait vers le parcours filleul de BNP Paribas. Nous avons vérifié sa destination. Seule la banque peut confirmer la prime applicable à votre dossier.
-
-## Quels frais et délais vérifier avant de signer ?
-
-Vérifiez le tarif de la carte Visa et celui des services Esprit Libre Référence dans les documents remis avant la signature, y compris le prix applicable à la fin d’une éventuelle période promotionnelle. La capture ne chiffre pas ces frais et ne donne aucune date de versement. Consultez les [critères d’ouverture en ligne de BNP Paribas](https://mabanque.bnpparibas/fr/devenir-client-bnp-paribas/conditions-eligibilite) pour préparer votre dossier.
+Une première capture du compte annonçait une échéance au **3 décembre 2026**. Les écrans communiqués le **7 décembre** montrent une nouvelle échéance au **4 janvier 2027 à 15 h**, avec un plafond de 160 € pour le filleul. Pour un dossier déposé en novembre, consultez le texte remis à cette date. [Déroulement officiel de l’invitation](https://mabanque.bnpparibas/fr/ma-banque-et-moi/parrainage/reglement-parrainage).

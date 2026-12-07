@@ -1,87 +1,66 @@
 import type { ReferralOffer } from "@/lib/schemas";
 
 const program = "https://mabanque.bnpparibas/fr/ma-banque-et-moi/parrainage";
-const eligibility = "https://mabanque.bnpparibas/fr/devenir-client-bnp-paribas/conditions-eligibilite";
-const lastVerifiedAt = "2026-11-28";
-
+const rules = program + "/reglement-parrainage";
+const checked = "2026-12-07";
 export const bnpCampaign = {
-  inviteeRewardMax: 160, sponsorReward: 80, observedAt: "2026-11-28", campaignEndDate: "2026-12-03",
+  inviteeRewardMax: 160, sponsorReward: 80,
+  deadline: "2027-01-04T15:00:00+01:00",
   proofImage: { src: "/images/bnp-paribas-parrainage-novembre-2026.webp", width: 820, height: 1600 },
 };
-const dateLabel = (iso: string) => new Intl.DateTimeFormat("fr", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
-export const observationDate = dateLabel(bnpCampaign.observedAt);
-export const endDate = dateLabel(bnpCampaign.campaignEndDate);
-export const invitationLabel = "Mon invitation BNP Paribas";
-const maximum = bnpCampaign.inviteeRewardMax + " €";
-const sponsor = bnpCampaign.sponsorReward + " €";
-const terms = "premier compte BNP Paribas avec une carte Visa et l’offre Esprit Libre Référence";
-
+const endDate = "4 janvier 2027 à 15 h";
+const sourceNote = "Les deux écrans Mes Comptes communiqués le 7 décembre 2026 établissent l’échéance, le produit et le plafond du filleul. Le règlement de BNP Paribas détaille les versements et le parcours d’invitation. La capture illustrée de novembre correspond à la campagne précédente.";
 export const bnpParibas = {
   id: "bnp-paribas", brandId: "bnp-paribas", brandName: "BNP Paribas", category: "banques",
   slug: "parrainage-bnp-paribas", publication: "published", status: "active",
-  title: `Parrainage BNP Paribas : jusqu’à ${maximum} pour le filleul`,
-  // Résumé daté utilisé aussi dans les listes et la recherche après la campagne.
-  description: `Le ${observationDate}, l’invitation BNP Paribas affichait jusqu’à ${maximum} pour le filleul et ${sponsor} pour le parrain, sous conditions. Échéance affichée : ${endDate}.`,
-  bonusSummary: `France · Jusqu’à ${maximum} pour le filleul sous conditions pour un premier compte avec Visa et Esprit Libre Référence. Échéance affichée : ${endDate}.`,
-  benefitToInvitee: `Jusqu’à ${maximum} annoncés pour le filleul éligible. Le montant effectivement versé dépend des conditions remplies.`,
-  benefitToReferrer: `${sponsor} annoncés par parrainage validé, versés sur le compte du parrain.`,
+  title: "Parrainage BNP Paribas pour un premier compte avec carte Visa",
+  description: "Comprendre les conditions de carte, le délai de mobilité Facilimouv’ et le parcours par lien ou QR pour un premier compte BNP Paribas.",
+  bonusSummary: `Jusqu’à 160 € pour le filleul avec Esprit Libre Référence, carte Visa et mobilité. Demande avant le ${endDate} en France métropolitaine, hors Monaco.`,
+  benefitToInvitee: "80 € après ouverture et usage de la carte, plus 80 € sous conditions de mobilité.",
+  benefitToReferrer: "Le parrain peut recevoir une prime si la banque valide le parrainage.",
   referralUrl: "https://mabanque.bnpparibas/fr/parrainage-filleul/?code=PARBNP1601ANEL2&token=283GD892",
-  officialUrl: program, eligibilityCountries: ["FR"],
-  geographicScopeNote: "L’offre observée concerne la France. La banque demande une résidence en France pour l’ouverture en ligne d’un compte de particulier.",
-  expiresAt: bnpCampaign.campaignEndDate, expiryTimeZone: "Europe/Paris", verifiedAt: lastVerifiedAt, updatedAt: lastVerifiedAt,
-  ownerConfirmation: "Invitation fournie directement par le propriétaire avec la capture de son compte.",
-  publicSharingEvidence: "L’éditeur a fourni ce lien personnel pour sa fiche. Le programme décrit le partage du lien avec l’entourage du parrain. Aucun agrément de la banque pour cet annuaire n’est revendiqué.",
-  disclosure: "Ce lien est mon invitation de parrainage. Je peux percevoir une prime si votre dossier remplit les conditions BNP Paribas.",
+  officialUrl: rules, eligibilityCountries: ["FR"],
+  geographicScopeNote: "Résidence en France métropolitaine, hors Monaco, selon les conditions du compte du parrain. Première ouverture à titre personnel.",
+  expiresAtInstant: bnpCampaign.deadline, verifiedAt: checked, updatedAt: checked,
+  ownerConfirmation: "Lien historique fourni en novembre. Deux écrans de l’application fournis le 7 décembre pour la campagne de janvier.",
+  publicSharingEvidence: "Le règlement prévoit une invitation individuelle avec accord préalable du proche. Le lien personnel reste dans la configuration et la page renvoie au règlement.",
+  disclosure: "L’éditeur peut recevoir une prime pour un parrainage validé. L’invitation se transmet directement à un proche après son accord.",
   editorial: {
-    shortTitle: "BNP Paribas", seoTitle: `Parrainage BNP Paribas : jusqu’à ${maximum} | Lien 2026`,
-    market: "France · Premier compte", discount: `Jusqu’à ${maximum}`, rewardLabel: "pour le filleul, sous conditions",
-    answer: `En France, le compte du parrain affichait le ${observationDate} jusqu’à ${maximum} pour le filleul et ${sponsor} pour le parrain, sous conditions. L’invitation vise un ${terms}. L’échéance affichée est le ${endDate}.`,
-    validationNote: "BNP Paribas décide de l’ouverture du compte et vérifie ensuite que les conditions de la prime sont remplies.",
+    shortTitle: "BNP Paribas", seoTitle: "Parrainage BNP Paribas : conditions de carte et de mobilité",
+    market: "France métropolitaine · premier compte", discount: "Jusqu’à 160 €", rewardLabel: "pour le filleul sous conditions",
+    answer: `L’invitation affichée dans Mes Comptes prévoit jusqu’à 160 € pour le filleul. Pour la première prime de 80 €, il faut un premier compte avec Esprit Libre Référence, une Visa éligible et dix opérations par carte. La seconde prime de 80 € dépend de Facilimouv’. La demande doit commencer avant le ${endDate}.`,
+    validationNote: "La banque décide de l’ouverture définitive. Le délai des opérations carte part de la réception de la carte.",
     extraFacts: [
-      { label: "Souscription visée", value: "Premier compte, carte Visa et Esprit Libre Référence." },
-      { label: "Invitation", value: "Lien personnel du parrain, accessible depuis le bouton en haut de la fiche." },
-      { label: "Date d’observation", value: observationDate },
-      { label: "Échéance affichée", value: endDate },
+      { label: "Échéance de la demande", value: endDate + " (heure de Paris)." },
+      { label: "Carte", value: "Visa Origin, Classic ou Premier avec les Services Essentiels d’Esprit Libre Référence." },
+      { label: "Premier compte joint", value: "Une seule prime pour les deux cotitulaires. La banque additionne les opérations des cartes rattachées à ce compte." },
+      { label: "Invitation", value: "Lien ou QR personnel transmis par le parrain après accord du filleul." },
     ],
-    observation: `La capture du compte du parrain du ${observationDate} documente les deux montants et la date de fin. Le règlement public consulté indique une échéance différente, le 4 janvier 2027 à 15 h. Il ne permet pas de confirmer la ventilation des primes pour cette invitation personnelle.`,
-    officialSite: "https://mabanque.bnpparibas/",
+    observation: sourceNote, officialSite: rules,
   },
   conditions: [
-    `La capture associe le plafond de ${maximum} à l’ouverture d’un ${terms}. Elle ne précise ni les paliers de versement ni le délai de paiement.`,
-    "Pour une ouverture en ligne à titre personnel, la banque indique notamment qu’il faut être majeur et capable, résider en France et ne pas être déjà titulaire d’un compte BNP Paribas. Elle examine les justificatifs et le dossier.",
-    "Avant de souscrire, lisez le règlement affiché dans votre parcours. Les critères propres à la carte, aux services ou à une éventuelle demande de mobilité bancaire doivent correspondre à votre invitation.",
+    "Le filleul doit être une personne physique majeure et capable agissant pour ses besoins privés, nouvelle cliente de BNP Paribas. La banque examine les justificatifs. La demande peut porter sur un compte de dépôt individuel ou joint.",
+    "Le règlement fixe l’ouverture définitive au plus tard au 4 avril 2027. Une demande dans les délais et une ouverture effectivement acceptée sont deux étapes distinctes.",
+    "L’offre est limitée à une prime par personne et par compte et ne se cumule pas avec une autre offre commerciale en cours. La gratuité d’un an concerne les services visés par la formule.",
   ],
   sources: [
-    { label: "BNP Paribas · Présentation du parrainage", url: program, checkedAt: lastVerifiedAt },
-    { label: "BNP Paribas · Règlement de la campagne publique", url: program + "/reglement-parrainage", checkedAt: lastVerifiedAt },
-    { label: "BNP Paribas · Conditions générales d’éligibilité à l’ouverture en ligne", url: eligibility, checkedAt: lastVerifiedAt },
+    { label: "BNP Paribas · Règlement, primes et déroulement de l’opération", url: rules, checkedAt: checked },
+    { label: "BNP Paribas · Conditions pour une ouverture en ligne", url: "https://mabanque.bnpparibas/fr/devenir-client-bnp-paribas/conditions-eligibilite", checkedAt: checked },
   ],
   faq: [
-    { question: "Quel lien utiliser pour le parrainage BNP Paribas ?", answer: `Le bouton « ${invitationLabel} » conduit au parcours filleul sur le site de la banque. Ouvrez ce lien avant de commencer la demande.` },
-    { question: "Où saisir le code de parrainage BNP Paribas ?", answer: "Cette invitation fonctionne par lien personnel. Les informations du parrain sont déjà dans le lien. Aucune saisie d’un code bonus générique n’est indiquée dans ce parcours." },
-    { question: `Le filleul reçoit-il automatiquement ${maximum} ?`, answer: `Non. ${maximum} est le plafond affiché. BNP Paribas valide le dossier et les conditions de versement. La capture ne détaille pas les étapes qui donnent droit à chaque montant.` },
-    { question: "Comment être éligible à cette invitation ?", answer: `La formule annoncée vise l’ouverture d’un ${terms}. Vérifiez aussi les critères de la banque et le règlement de votre invitation avant de signer.` },
-    { question: "Quelle date limite figure dans le compte du parrain ?", answer: `Le ${endDate}. C’est la date visible sur la capture de cette invitation. L’heure limite n’y figure pas.` },
-    { question: "Puis-je recevoir la même prime sans Esprit Libre Référence ?", answer: "La capture mentionne expressément Esprit Libre Référence. Elle ne documente aucun montant pour une souscription sans cette formule." },
-    { question: "Que faire après la fin de la campagne ?", answer: "Consultez les conditions d’une invitation à jour avant de commencer votre demande. Pour un dossier déjà ouvert, conservez le règlement reçu et demandez à la banque quels délais vous concernent." },
+    { question: "Quel code saisir pour mon premier compte ?", answer: "Demandez le lien ou le QR à votre parrain et commencez la demande depuis cette invitation. La banque identifie le parrain dans ce parcours." },
+    { question: "Les dix opérations suffisent-elles pour obtenir 160 € ?", answer: "Elles font partie des conditions de la première prime de 80 €. Pour recevoir les 80 € de mobilité en plus, il faut aussi demander et finaliser Facilimouv’ dans ses propres délais." },
+    { question: "À partir de quand compter les trois mois ?", answer: "Pour les dix paiements ou retraits, comptez à partir de la réception de la carte. Pour le délai de quinze jours de finalisation de la mobilité, partez de l’ouverture définitive du compte." },
   ],
 } satisfies ReferralOffer;
 
 export function bnpPresentation(status: ReferralOffer["status"]) {
-  if (status === "active") return {
-    ...bnpParibas,
-    description: `Lien de parrainage BNP Paribas : jusqu’à ${maximum} pour le filleul, ${sponsor} pour le parrain, sous conditions. Offre affichée jusqu’au ${endDate}.`,
-  };
-  const label = status === "expired" ? "campagne terminée" : "invitation à vérifier";
-  const title = "Parrainage BNP Paribas : " + label;
-  const answer = `La capture du ${observationDate} documente une campagne annoncée jusqu’au ${endDate}. Consultez les conditions en vigueur auprès de BNP Paribas avant toute nouvelle demande.`;
-  return {
-    ...bnpParibas, status, title, description: answer,
-    editorial: { ...bnpParibas.editorial, seoTitle: title, answer, market: "France · Archive de l’offre", discount: "Invitation", rewardLabel: label },
-    faq: [
-      { question: "Puis-je encore compter sur la prime de cette invitation ?", answer },
-      { question: "Que montrait le compte du parrain ?", answer: `La capture indiquait jusqu’à ${maximum} pour le filleul et ${sponsor} pour le parrain, sous conditions.` },
-      { question: "J’ai déjà déposé un dossier. Quel règlement consulter ?", answer: "Retrouvez le règlement remis lors de votre demande. La banque peut vérifier votre dossier et les conditions applicables à sa date d’ouverture." },
-    ],
+  // Le règlement requiert une invitation individuelle acceptée par le proche.
+  const view = { ...bnpParibas, status, referralUrl: undefined };
+  if (status === "active") return view;
+  const title = "Parrainage BNP Paribas : conditions de la campagne terminée";
+  return { ...view, title, description: "Retrouver les conditions de carte et de mobilité applicables aux dossiers de la campagne passée.",
+    editorial: { ...view.editorial, seoTitle: title, market: "Archive de la campagne", discount: "Campagne", rewardLabel: "terminée",
+      answer: `La campagne documentée le 7 décembre 2026 a pris fin le ${endDate}. Les conditions ci-dessous concernent les dossiers engagés pendant cette période.` },
   };
 }
