@@ -1,0 +1,30 @@
+.proof {
+  margin: 1.5rem 0;
+}
+
+.proof a {
+  display: block;
+  width: min(100%, 220px);
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  outline: 1px solid var(--line);
+}
+
+.proof span {
+  display: block;
+  margin-top: .5rem;
+}
+
+.proof figcaption {
+  margin-top: .4rem;
+  font-size: .92rem;
+  color: var(--muted);
+}

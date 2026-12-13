@@ -5,6 +5,27 @@ import { statusOf, offerCardData, getOffers } from "@/lib/offers";
 import { findEntries, type SearchEntry } from "@/lib/search";
 import sitemap from "@/app/sitemap";
 import { GET as llms } from "@/app/llms.txt/route";
+import { sendwave } from "@/content/offers/sendwave";
+
+test("L’invitation Sendwave France distingue les deux crédits et le minimum selon le trajet", async () => {
+  const [offer] = validateOffers([sendwave]);
+  assert.equal(offer.referralCode, "I4H9G");
+  assert.equal(offer.verifiedAt, "2026-12-13");
+  assert.deepEqual(offer.sendingCountries, ["FR"]);
+  assert.equal(offer.currency, "EUR");
+  assert.match(offer.benefitToInvitee!, /20 € de crédit.*premier transfert éligible/);
+  assert.match(offer.benefitToReferrer!, /20 €.*prochain envoi.*livraison/);
+  assert.equal(offer.minimumTransfer, undefined);
+  assert.equal(offer.expiresAt, undefined);
+  assert.doesNotMatch(JSON.stringify(offer), /50\s*(?:€|EUR)|bonusfoundry/i);
+  assert.match(offer.editorial!.minimumNote!, /peut fixer un minimum selon le pays d’envoi et la destination/);
+  const terms = "https://www.sendwave.com/fr/terms-and-conditions/";
+  assert.equal(offer.officialUrl, terms + "referral-program");
+  assert.ok(offer.sources.some(s => s.url === terms + "promo-code-promotion"));
+  assert.ok(offer.sources.every(s => new URL(s.url).hostname === "www.sendwave.com"));
+  const directory = await llms().text();
+  assert.ok(directory.split("\n").some(line => line.startsWith("- [Sendwave]") && line.endsWith(offer.bonusSummary)));
+});
 
 // Jeu d’essai isolé du catalogue public.
 const fixture: ReferralOffer = {

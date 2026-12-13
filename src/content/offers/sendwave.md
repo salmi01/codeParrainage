@@ -1,21 +1,13 @@
-## Comment utiliser le code sur Sendwave
+## Où saisir le code promo Sendwave ?
 
-Sendwave est une application de transfert d’argent international. Le crédit du filleul intervient sur le premier envoi admissible de l’offre France/EUR.
+1. **À l’inscription**, entrez **I4H9G** dans le champ prévu. Si vous avez déjà créé votre compte, ouvrez votre profil (icône 👤) puis choisissez **« Saisir le code promotionnel »** avant toute première transaction.
+2. **Préparez le transfert.** Choisissez le pays d’envoi, la destination et le montant. Si l’application indique un minimum pour ce trajet, vérifiez que votre envoi l’atteint.
+3. **Avant de payer**, repérez les **20 € de crédit** sur le récapitulatif. Lisez le total qui sera débité, frais compris, et le montant que votre proche recevra dans sa devise. Si le crédit manque, faites vérifier votre offre par [l’assistance Sendwave](https://www.sendwave.com/fr/contact).
 
-1. **Ouvrez l’application officielle** et créez un compte si vous êtes un nouvel utilisateur.
-2. **Saisissez I4H9G** pendant l’inscription, avant le premier transfert. Selon la version, le champ de saisie se trouve dans le menu du profil. Vérifiez que Sendwave accepte le code.
-3. **Préparez votre premier envoi.** Sélectionnez la destination et le mode de réception. Le minimum affiché dans l’offre française documentée est de **50 €**. Consultez les conditions proposées pour votre compte et ce trajet.
-4. **Relisez le devis.** Repérez le crédit de **20 €**, le total débité et la somme annoncée au destinataire. Si le crédit attendu manque, vérifiez l’offre avant de payer.
-5. **Validez puis suivez le transfert.** La récompense du parrain dépend de la livraison réussie du premier envoi éligible. Le crédit du parrain sert à un transfert ultérieur.
+Le menu porte le nom « code promotionnel ». **I4H9G est une invitation personnelle** soumise aux règles du parrainage. Les codes distribués lors d’une campagne commerciale ont leurs propres conditions.
 
-[Consulter les conditions du parrainage Sendwave](https://www.sendwave.com/fr/terms-and-conditions/referral-program)
+## Qui reçoit les 20 € du parrainage Sendwave ?
 
-## Code personnel ou code promo Sendwave ?
+**Le filleul reçoit 20 € de crédit sur son premier transfert éligible.** Sur l’écran anglais, Sendwave s’adresse au titulaire du code, la personne qui invite. C’est pourquoi le titre commence par lui annoncer ce qu’il peut gagner.
 
-Le code bonus **I4H9G** est le code de parrainage personnel de l’éditeur. Un code diffusé lors d’une campagne marketing peut avoir un budget, une échéance et des règles d’utilisation propres. Pour connaître les conditions de votre invitation, ouvrez l’offre de parrainage affichée sur votre compte. [Lire les conditions des codes promotionnels de campagne](https://www.sendwave.com/fr/terms-and-conditions/promo-code-promotion)
-
-## Comparer le coût et la réception
-
-Pour comparer deux devis, choisissez le même pays de départ, la même destination, le même budget total et le même mode de réception. Relevez les frais et le taux de change proposé : celui-ci peut intégrer une marge. Comparez ensuite la somme que votre proche recevra pour le montant effectivement débité, crédit compris.
-
-Le délai annoncé et la façon dont le bénéficiaire pourra récupérer l’argent comptent aussi. Vérifiez ces deux éléments sur le devis de votre trajet. Pour un deuxième envoi, refaites la comparaison au tarif applicable après la première transaction. [Consulter l’assistance Sendwave](https://www.sendwave.com/fr/support) · [Comparer avec le parrainage Ria](/code-parrainage-ria)
+À **l’étape 2**, « your friend » désigne le nouveau client invité. En saisissant le code, il obtient son propre crédit. **L’étape 3** revient au parrain. Une fois le premier transfert éligible du filleul livré avec succès, le parrain reçoit un crédit distinct de 20 € pour son prochain envoi.

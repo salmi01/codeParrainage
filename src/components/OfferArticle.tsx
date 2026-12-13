@@ -41,7 +41,7 @@ export function OfferArticle({ offer, edition, category, children, proof, invita
     ["Validation", edition.validationNote ?? "La remise doit figurer dans le récapitulatif avant le paiement."],
     ["Avantage du parrain", offer.benefitToReferrer],
   ];
-  return <article className={`shell page-frame ${styles.article}`}>
+  return <article data-offer={offer.id} className={`shell page-frame ${styles.article}`}>
     <Breadcrumbs items={[category, { label: edition.shortTitle, href }]}/>
     <header className={styles.hero}>
       <div className={styles.heading}>

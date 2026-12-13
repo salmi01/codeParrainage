@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { PageFrame } from "@/components/PageFrame";
 import { FAQSection, OfferPage } from "@/components/OfferPage";
@@ -8,6 +9,7 @@ import { pageMeta } from "@/lib/seo";
 import { info, isInfo } from "@/lib/info";
 import { getOffers, getOfferBySlug, hasIndexablePage } from "@/lib/offers";
 import { publisher } from "@/content/publisher";
+import styles from "./sendwave.module.css";
 
 export const dynamicParams = false;
 export const revalidate = 3600;
@@ -40,7 +42,16 @@ export default async function Page({ params }: Props) {
   if (!offer) notFound();
   const category = sections.find(s => s.slug === offer.category);
   if (offer.editorial && category) {
-    return <OfferArticle offer={offer} edition={offer.editorial} category={{ label: category.title, href: "/" + category.slug }}>
+    const image = "/images/code-parrainage-sendwave.webp";
+    const proof = offer.id === "sendwave" && <figure className={styles.proof}>
+      <a href={image}>
+        <Image src={image} width={728} height={1600} sizes="220px"
+          alt="Invitation Sendwave avec le code I4H9G et 20 € pour le filleul à l’étape 2"/>
+        <span>Agrandir la capture originale</span>
+      </a>
+      <figcaption>Invitation vérifiée le <time dateTime="2026-12-13">13 décembre 2026</time> sur le compte français de CodeParrainage.co, en euros.</figcaption>
+    </figure>;
+    return <OfferArticle offer={offer} edition={offer.editorial} category={{ label: category.title, href: "/" + category.slug }} proof={proof}>
       {offer.faq?.length ? <FAQSection items={offer.faq}/> : null}
     </OfferArticle>;
   }
